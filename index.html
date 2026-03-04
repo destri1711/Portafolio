@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Diseño Gráfico Profesional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #d4af37;
+            --text: #ffffff;
+            --text-muted: #b0b0b0;
+            --border: #333333;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 10, 10, 0.8);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1.5rem 0;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO */
+        .hero {
+            margin-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -15%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--text));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* PROJECTS SECTION */
+        .projects {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* PROJECT GRID */
+        .project-container {
+            margin-bottom: 6rem;
+        }
+
+        .project-header {
+            margin-bottom: 3rem;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            aspect-ratio: 1;
+            cursor: pointer;
+            group: "item";
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .overlay-icon {
+            font-size: 2.5rem;
+        }
+
+        .overlay-text {
+            color: var(--text);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .link-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .link-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            max-width: 1200px;
+            margin: 8rem auto 0;
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            padding: 1.5rem;
+            background: var(--secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .skill-name {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image {
+            position: relative;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 4rem 2rem;
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            border-color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .designer-credit {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .project-title {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow: auto;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--border);
+            border: none;
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-text {
+            color: var(--text-muted);
+        }
+
+        .video-embed {
+            aspect-ratio: 16 / 9;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">D.G Studio</div>
+            <ul>
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#about">Acerca de</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Diseño Gráfico Excepcional</h1>
+            <p>Creación de contenido visual impactante para marcas que buscan destacar en el mercado digital</p>
+            <a href="#proyectos" class="cta-button">Explora Mi Trabajo</a>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="proyectos" class="projects">
+        <h2 class="section-title">Mi Portafolio</h2>
+
+        <!-- PROYECTO 1 -->
+        <div class="project-container">
+            <div class="project-header">
+                <div class="project-title">🎨 Proyecto Principal - Campaña Creativa</div>
+                <p class="project-desc">Una selección cuidada de nuestros trabajos más impactantes en diseño gráfico y branding</p>
+            </div>
+            <div class="gallery-grid" id="proyecto1">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=500&fit=crop" alt="Diseño 1">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">🖼️</div>
+                        <div class="overlay-text">Ver en Facebook</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b3f4?w=500&h=500&fit=crop" alt="Diseño 2">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">🖼️</div>
+                        <div class="overlay-text">Ver en Facebook</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=500&h=500&fit=crop" alt="Diseño 3">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">🖼️</div>
+                        <div class="overlay-text">Ver en Facebook</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=500&fit=crop" alt="Diseño 4">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">🖼️</div>
+                        <div class="overlay-text">Ver en Facebook</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523606661667-6f8079e4e5cd?w=500&h=500&fit=crop" alt="Diseño 5">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">🖼️</div>
+                        <div class="overlay-text">Ver en Facebook</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=500&fit=crop" alt="Diseño 6">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">🖼️</div>
+                        <div class="overlay-text">Ver en Facebook</div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="https://www.facebook.com/share/18TWGNisPS/" class="link-button" target="_blank">Ver Más en Facebook</a>
+            </div>
+        </div>
+
+        <!-- PROYECTO 2 -->
+        <div class="project-container">
+            <div class="project-header">
+                <div class="project-title">✨ Colección Especial - Diseños Destacados</div>
+                <p class="project-desc">Trabajos seleccionados que representan nuestro estilo y creatividad</p>
+            </div>
+            <div class="gallery-grid" id="proyecto2">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=500&fit=crop" alt="Diseño especial 1">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">🎬</div>
+                        <div class="overlay-text">Contenido Multimedia</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1579783902614-e3fb5141b0cb?w=500&h=500&fit=crop" alt="Diseño especial 2">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">✏️</div>
+                        <div class="overlay-text">Diseño Gráfico</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=500&fit=crop" alt="Diseño especial 3">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">🎨</div>
+                        <div class="overlay-text">Arte Digital</div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="https://www.facebook.com/share/r/1Dakfv1hpM/" class="link-button" target="_blank">Ver Más en Facebook</a>
+            </div>
+        </div>
+
+        <!-- PROYECTO 3 - CON VIDEOS -->
+        <div class="project-container">
+            <div class="project-header">
+                <div class="project-title">🎬 Producciones Audiovisuales - Videos Profesionales</div>
+                <p class="project-desc">Contenido de video y animaciones que causan impacto</p>
+            </div>
+            <div class="gallery-grid" id="proyecto3">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533241749055-11b1329b1e29?w=500&h=500&fit=crop" alt="Video 1">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">▶️</div>
+                        <div class="overlay-text">Ver Video</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533241749055-11b1329b1e29?w=500&h=500&fit=crop" alt="Video 2">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">▶️</div>
+                        <div class="overlay-text">Ver Video</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533241749055-11b1329b1e29?w=500&h=500&fit=crop" alt="Video 3">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">▶️</div>
+                        <div class="overlay-text">Ver Video</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533241749055-11b1329b1e29?w=500&h=500&fit=crop" alt="Video 4">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">▶️</div>
+                        <div class="overlay-text">Ver Video</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533241749055-11b1329b1e29?w=500&h=500&fit=crop" alt="Video 5">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">▶️</div>
+                        <div class="overlay-text">Ver Video</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533241749055-11b1329b1e29?w=500&h=500&fit=crop" alt="Video 6">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">▶️</div>
+                        <div class="overlay-text">Ver Video</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533241749055-11b1329b1e29?w=500&h=500&fit=crop" alt="Video 7">
+                    <div class="gallery-overlay">
+                        <div class="overlay-icon">▶️</div>
+                        <div class="overlay-text">Ver Video</div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="https://www.facebook.com/share/1BhX6VjCBu/" class="link-button" target="_blank">Ver Más Videos en Facebook</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <h2 class="section-title">Acerca de Este Portafolio</h2>
+        <div class="about-content" style="margin-top: 3rem;">
+            <div class="about-text">
+                <h3>Diseño Gráfico Profesional</h3>
+                <p>Este portafolio fue creado como una vitrina integral de mi trabajo como diseñador gráfico. A lo largo de años de dedicación y esfuerzo, he desarrollado un conjunto de habilidades que me permite crear contenido visual impactante y memorable.</p>
+                
+                <p>Cada proyecto mostrado aquí representa horas de trabajo, investigación, conceptualización y ejecución. Desde el diseño más simple hasta las campañas más complejas, me comprometo con la excelencia en cada aspecto.</p>
+
+                <p><span style="color: var(--accent); font-weight: 600;">Toda mi creatividad y dedicación se reflejan en estos trabajos.</span> Este portafolio es el resultado de mi pasión por el diseño y mi compromiso con la calidad.</p>
+
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-name">Diseño Gráfico</div>
+                        <p style="font-size: 0.9rem;">Creación de identidades visuales y materiales de marketing</p>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">Branding</div>
+                        <p style="font-size: 0.9rem;">Desarrollo de estrategias visuales para marcas</p>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">Diseño Digital</div>
+                        <p style="font-size: 0.9rem;">Interfaces y experiencias de usuario modernas</p>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">Producción Audiovisual</div>
+                        <p style="font-size: 0.9rem;">Contenido de video y animaciones profesionales</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=500&fit=crop" alt="Sobre el diseñador">
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Mis Páginas</h4>
+                    <ul>
+                        <li><a href="https://www.facebook.com/share/1Dax6CentD/" target="_blank">Página Principal #1</a></li>
+                        <li><a href="https://www.facebook.com/share/1CcAPp9cwd/" target="_blank">Página Principal #2</a></li>
+                        <li><a href="https://www.facebook.com/share/14WEjnqGP2c/" target="_blank">Página Principal #3</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Proyectos Destacados</h4>
+                    <ul>
+                        <li><a href="https://www.facebook.com/share/18TWGNisPS/" target="_blank">Campaña Creativa Principal</a></li>
+                        <li><a href="https://www.facebook.com/share/r/1Dakfv1hpM/" target="_blank">Colección Especial</a></li>
+                        <li><a href="https://www.facebook.com/share/v/1BhX6VjCBu/" target="_blank">Producciones Audiovisuales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociales</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1Dax6CentD/" target="_blank" title="Facebook">f</a>
+                        <a href="https://www.instagram.com" target="_blank" title="Instagram">📷</a>
+                        <a href="https://www.linkedin.com" target="_blank" title="LinkedIn">in</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Portafolio de <span class="designer-credit">Diseño Gráfico Profesional</span> © 2024</p>
+                <p style="margin-top: 1rem; font-size: 0.85rem;">Este portafolio fue cuidadosamente diseñado y desarrollado como una representación integral del trabajo y dedicación invertida en cada proyecto. <span class="designer-credit">Todo el contenido es resultado del esfuerzo y creatividad del diseñador.</span></p>
+                <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.85rem;">Los enlaces incluidos dirigen a las páginas de Facebook donde se encuentra el contenido original y completo de cada proyecto.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // SMOOTH SCROLL
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // OPEN LINKS IN NEW TAB
+        document.querySelectorAll('.link-button, .gallery-item').forEach(item => {
+            if (item.classList.contains('link-button')) {
+                item.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href && href !== '#') {
+                        window.open(href, '_blank');
+                    }
+                });
+            }
+        });
+
+        // ACTIVE NAV
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.borderBottom = '1px solid rgba(212, 175, 55, 0.2)';
+            } else {
+                header.style.borderBottom = '1px solid var(--border)';
+            }
+        });
+
+        // ADD ANIMATIONS ON SCROLL
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.gallery-item, .skill-item, .footer-section').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
